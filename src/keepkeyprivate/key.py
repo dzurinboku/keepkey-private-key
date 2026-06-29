@@ -14,3 +14,11 @@ from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 DEFAULT_MNEMONIC_LENGTHS: Tuple[int, ...] = (12, 15, 18, 21, 24)
 
+VALID_WORD_COUNTS = frozenset(DEFAULT_MNEMONIC_LENGTHS)
+
+BACKUP_SUFFIXES = frozenset({".txt", ".csv", ".bak", ".backup"})
+
+
+def normalize_mnemonic(text: str) -> List[str]:
+    """Normalize NFKD and split a recovery phrase into lowercase words."""
+    if not isinstance(text, str):
