@@ -14,3 +14,12 @@ Supports Windows, macOS, and Linux.
 
 The tool reads no configuration file. Behaviour is controlled by flags on each run:
 
+- `--phrase TEXT` validates one recovery phrase supplied on the command line.
+- `--scan DIR` walks a backup directory and validates every `.txt`, `.csv`, `.bak` and `.backup` file.
+- `--wordlist FILE` points at a newline-separated wordlist for membership checks; the list is never bundled.
+- `--lengths 12,15,18,21,24` overrides the accepted word counts.
+- `--json` switches the report to machine-readable JSON.
+
+## Usage
+
+Validate a single phrase and print a short fingerprint:
