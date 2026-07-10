@@ -1,0 +1,8 @@
+# Example invocation settings for keepkey-private-key (reference only; the CLI uses flags).
+mode: scan
+scan_dir: ./backups
+wordlist_file: ./bip39-words.txt
+accepted_lengths:
+  - 12
+  - 15
+  - 18
