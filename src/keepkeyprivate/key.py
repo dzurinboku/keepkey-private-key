@@ -22,3 +22,11 @@ BACKUP_SUFFIXES = frozenset({".txt", ".csv", ".bak", ".backup"})
 def normalize_mnemonic(text: str) -> List[str]:
     """Normalize NFKD and split a recovery phrase into lowercase words."""
     if not isinstance(text, str):
+        raise TypeError("mnemonic text must be a string")
+    normalized = unicodedata.normalize("NFKD", text).strip().lower()
+    return [word for word in normalized.split() if word]
+
+
+def derive_fingerprint(mnemonic: str) -> str:
+    """Return a short, non-reversible fingerprint for a recovery phrase.
+
