@@ -23,3 +23,11 @@ The tool reads no configuration file. Behaviour is controlled by flags on each r
 ## Usage
 
 Validate a single phrase and print a short fingerprint:
+
+```
+keepkey-private-key --phrase "twelve word recovery phrase goes here"
+```
+
+Scan an exported backup folder with a local wordlist:
+
+```
