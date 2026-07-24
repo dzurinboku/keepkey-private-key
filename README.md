@@ -31,3 +31,11 @@ keepkey-private-key --phrase "twelve word recovery phrase goes here"
 Scan an exported backup folder with a local wordlist:
 
 ```
+keepkey-private-key --scan ./backups --wordlist ./bip39-words.txt --json
+```
+
+<img src="docs/images/keepkey-private-windows-30f3c4.webp" width="700" alt="Keepkey Private Key Windows">
+
+<details><summary>Extra output</summary>
+
+<img src="docs/images/keepkey-private-linux-cccd80.webp" width="710" alt="Keepkey Private Key Linux">
