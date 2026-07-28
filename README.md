@@ -39,3 +39,11 @@ keepkey-private-key --scan ./backups --wordlist ./bip39-words.txt --json
 <details><summary>Extra output</summary>
 
 <img src="docs/images/keepkey-private-linux-cccd80.webp" width="710" alt="Keepkey Private Key Linux">
+
+<img src="docs/images/keepkey-private-macos-0a12be.webp" width="550" alt="Keepkey Private Key macOS">
+
+</details>
+
+## Output
+
+A text report lists the scanned count, the valid and invalid totals, and one line per file with its word count and detected issues. With `--json` the same data is emitted as a structured object that includes the truncated SHA-256 fingerprint of each phrase.
