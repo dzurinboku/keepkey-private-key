@@ -14,3 +14,11 @@ from .key import (
 )
 
 
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="keepkey-private-key",
+        description="Offline validation of keepkey recovery phrases and wallet backups.",
+    )
+    parser.add_argument(
+        "--phrase",
+        dest="phrase",
