@@ -30,3 +30,11 @@ def normalize_mnemonic(text: str) -> List[str]:
 def derive_fingerprint(mnemonic: str) -> str:
     """Return a short, non-reversible fingerprint for a recovery phrase.
 
+    The fingerprint is a truncated SHA-256 digest of the normalized phrase.
+    It is safe to print in reports because it cannot be turned back into the
+    original words.
+    """
+    words = normalize_mnemonic(mnemonic)
+    payload = " ".join(words).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()[:16]
+
