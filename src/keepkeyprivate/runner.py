@@ -22,3 +22,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--phrase",
         dest="phrase",
+        default=None,
+        help="validate a single recovery phrase passed on the command line",
+    )
+    parser.add_argument(
+        "--scan",
+        dest="scan",
+        default=None,
+        metavar="DIR",
