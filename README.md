@@ -47,3 +47,11 @@ keepkey-private-key --scan ./backups --wordlist ./bip39-words.txt --json
 ## Output
 
 A text report lists the scanned count, the valid and invalid totals, and one line per file with its word count and detected issues. With `--json` the same data is emitted as a structured object that includes the truncated SHA-256 fingerprint of each phrase.
+
+![Keepkey Private Key result view](docs/images/keepkey-private-view1-c62366.png)
+
+## Development
+
+Project tree:
+
+```
