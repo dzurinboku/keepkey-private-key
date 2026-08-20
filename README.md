@@ -55,3 +55,12 @@ A text report lists the scanned count, the valid and invalid totals, and one lin
 Project tree:
 
 ```
+pyproject.toml
+setup.cfg
+src/keepkeyprivate/__init__.py
+src/keepkeyprivate/key.py
+src/keepkeyprivate/runner.py
+tests/test_key.py
+```
+
+Run the test suite and byte-compile check locally, stdlib only:
