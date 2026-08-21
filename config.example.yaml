@@ -6,3 +6,11 @@ accepted_lengths:
   - 12
   - 15
   - 18
+  - 21
+  - 24
+json_output: false
+backup_suffixes:
+  - .txt
+  - .csv
+  - .bak
+  - .backup
