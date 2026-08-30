@@ -64,3 +64,11 @@ tests/test_key.py
 ```
 
 Run the test suite and byte-compile check locally, stdlib only:
+
+```
+python3 -m unittest discover -s tests -v
+python3 -m compileall -q .
+```
+
+The package is installed as a console script named `keepkey-private-key`; the module entry point is `keepkeyprivate.runner:main`.
+
