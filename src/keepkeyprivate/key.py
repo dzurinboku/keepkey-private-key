@@ -38,3 +38,11 @@ def derive_fingerprint(mnemonic: str) -> str:
     payload = " ".join(words).encode("utf-8")
     return hashlib.sha256(payload).hexdigest()[:16]
 
+
+@dataclass(frozen=True)
+class MnemonicCheck:
+    """Result of validating a single candidate recovery phrase."""
+
+    word_count: int
+    expected_lengths: Tuple[int, ...]
+    fingerprint: str
