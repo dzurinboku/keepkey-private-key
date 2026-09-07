@@ -72,3 +72,11 @@ python3 -m compileall -q .
 
 The package is installed as a console script named `keepkey-private-key`; the module entry point is `keepkeyprivate.runner:main`.
 
+## Limitations
+
+- Validation covers phrase shape, word count, duplicate words and optional wordlist membership; it does not perform full checksum verification of the BIP39 bit stream.
+- Fingerprints are truncated digests used for de-duplication, not proof of ownership.
+- Only plain-text backup files are scanned; encrypted containers and device firmware images are out of scope.
+- The tool never contacts a device, exchange or block explorer, so it cannot confirm balances or on-chain history.
+
+Released under the [MIT](LICENSE) license.
