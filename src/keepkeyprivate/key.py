@@ -46,3 +46,11 @@ class MnemonicCheck:
     word_count: int
     expected_lengths: Tuple[int, ...]
     fingerprint: str
+    issues: Tuple[str, ...] = field(default_factory=tuple)
+
+    @property
+    def valid(self) -> bool:
+        return not self.issues
+
+    def as_dict(self) -> Dict[str, object]:
+        return {
