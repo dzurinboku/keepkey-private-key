@@ -54,3 +54,11 @@ class MnemonicCheck:
 
     def as_dict(self) -> Dict[str, object]:
         return {
+            "word_count": self.word_count,
+            "expected_lengths": list(self.expected_lengths),
+            "fingerprint": self.fingerprint,
+            "issues": list(self.issues),
+            "valid": self.valid,
+        }
+
+
