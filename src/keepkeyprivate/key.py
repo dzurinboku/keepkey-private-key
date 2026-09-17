@@ -62,3 +62,11 @@ class MnemonicCheck:
         }
 
 
+def check_mnemonic(
+    text: str,
+    wordlist: Optional[Iterable[str]] = None,
+    expected_lengths: Sequence[int] = DEFAULT_MNEMONIC_LENGTHS,
+) -> MnemonicCheck:
+    """Validate the shape of a recovery phrase against BIP39 conventions.
+
+    When ``wordlist`` is supplied every word is also checked for membership.
