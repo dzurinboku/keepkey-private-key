@@ -30,3 +30,11 @@ def build_parser() -> argparse.ArgumentParser:
         dest="scan",
         default=None,
         metavar="DIR",
+        help="scan a directory of wallet backup files",
+    )
+    parser.add_argument(
+        "--wordlist",
+        dest="wordlist",
+        default=None,
+        metavar="FILE",
+        help="optional newline separated wordlist used for membership checks",
