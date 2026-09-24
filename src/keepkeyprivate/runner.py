@@ -38,3 +38,11 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         metavar="FILE",
         help="optional newline separated wordlist used for membership checks",
+    )
+    parser.add_argument(
+        "--lengths",
+        dest="lengths",
+        default=",".join(str(n) for n in DEFAULT_MNEMONIC_LENGTHS),
+        help="comma separated accepted word counts",
+    )
+    parser.add_argument(
