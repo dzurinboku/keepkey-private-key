@@ -70,3 +70,11 @@ def check_mnemonic(
     """Validate the shape of a recovery phrase against BIP39 conventions.
 
     When ``wordlist`` is supplied every word is also checked for membership.
+    The wordlist is never embedded in the package; callers pass a path-derived
+    iterable so the tool stays small and offline.
+    """
+    words = normalize_mnemonic(text)
+    lengths = tuple(expected_lengths)
+    issues: List[str] = []
+
+    if not words:
