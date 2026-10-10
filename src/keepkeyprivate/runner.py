@@ -46,3 +46,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="comma separated accepted word counts",
     )
     parser.add_argument(
+        "--json",
+        dest="as_json",
+        action="store_true",
+        help="emit machine readable JSON instead of a text report",
+    )
+    return parser
+
+
