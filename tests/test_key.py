@@ -15,3 +15,11 @@ SAMPLE_PHRASE = (
     "abandon ability able about above absent absorb abstract absurd abuse access accident"
 )
 
+SAMPLE_WORDS = [
+    "abandon", "ability", "able", "about", "above", "absent",
+    "absorb", "abstract", "absurd", "abuse", "access", "accident",
+]
+
+
+class MnemonicValidationTests(unittest.TestCase):
+    def test_normalize_and_fingerprint_are_stable(self):
