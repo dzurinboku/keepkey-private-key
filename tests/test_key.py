@@ -23,3 +23,11 @@ SAMPLE_WORDS = [
 
 class MnemonicValidationTests(unittest.TestCase):
     def test_normalize_and_fingerprint_are_stable(self):
+        self.assertEqual(
+            normalize_mnemonic("  ABANDON   Ability\nable "),
+            ["abandon", "ability", "able"],
+        )
+        first = derive_fingerprint(SAMPLE_PHRASE)
+        second = derive_fingerprint("  " + SAMPLE_PHRASE.upper() + "  ")
+        self.assertEqual(first, second)
+        self.assertEqual(len(first), 16)
