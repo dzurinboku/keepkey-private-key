@@ -78,3 +78,11 @@ def check_mnemonic(
     issues: List[str] = []
 
     if not words:
+        issues.append("empty phrase")
+    if words and len(words) not in VALID_WORD_COUNTS:
+        issues.append("unsupported word count: %d" % len(words))
+    if words and len(words) not in lengths:
+        issues.append("word count not in expected lengths")
+    if len(set(words)) != len(words):
+        issues.append("duplicate word detected")
+
