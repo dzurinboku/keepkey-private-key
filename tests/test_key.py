@@ -31,3 +31,12 @@ class MnemonicValidationTests(unittest.TestCase):
         second = derive_fingerprint("  " + SAMPLE_PHRASE.upper() + "  ")
         self.assertEqual(first, second)
         self.assertEqual(len(first), 16)
+
+    def test_check_mnemonic_reports_issues(self):
+        good = check_mnemonic(SAMPLE_PHRASE, wordlist=SAMPLE_WORDS)
+        self.assertTrue(good.valid)
+        self.assertEqual(good.word_count, 12)
+        self.assertEqual(good.issues, ())
+
+        short = check_mnemonic("abandon ability able", wordlist=SAMPLE_WORDS)
+        self.assertFalse(short.valid)
