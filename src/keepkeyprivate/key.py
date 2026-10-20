@@ -86,3 +86,11 @@ def check_mnemonic(
     if len(set(words)) != len(words):
         issues.append("duplicate word detected")
 
+    if wordlist is not None:
+        allowed = {normalize_mnemonic(entry)[0] for entry in wordlist if entry.strip()}
+        unknown = sorted({word for word in words if word not in allowed})
+        if unknown:
+            issues.append("unknown words: %s" % ", ".join(unknown))
+
+    fingerprint = derive_fingerprint(text) if words else ""
+    return MnemonicCheck(
