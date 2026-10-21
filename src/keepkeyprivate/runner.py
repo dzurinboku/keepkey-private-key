@@ -54,3 +54,11 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def parse_lengths(raw: str) -> Sequence[int]:
+    values: List[int] = []
+    for chunk in raw.split(","):
+        chunk = chunk.strip()
+        if not chunk:
+            continue
+        values.append(int(chunk))
+    if not values:
