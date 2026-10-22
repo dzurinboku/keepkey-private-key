@@ -40,3 +40,11 @@ class MnemonicValidationTests(unittest.TestCase):
 
         short = check_mnemonic("abandon ability able", wordlist=SAMPLE_WORDS)
         self.assertFalse(short.valid)
+        self.assertIn("unsupported word count: 3", short.issues)
+
+        unknown = check_mnemonic(
+            SAMPLE_PHRASE.replace("accident", "zzzzzz"), wordlist=SAMPLE_WORDS
+        )
+        self.assertFalse(unknown.valid)
+        self.assertTrue(any(issue.startswith("unknown words:") for issue in unknown.issues))
+
