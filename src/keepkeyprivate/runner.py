@@ -62,3 +62,10 @@ def parse_lengths(raw: str) -> Sequence[int]:
             continue
         values.append(int(chunk))
     if not values:
+        raise ValueError("at least one word count is required")
+    return tuple(values)
+
+
+def load_wordlist(path: Optional[str]) -> Optional[List[str]]:
+    if path is None:
+        return None
