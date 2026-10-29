@@ -48,3 +48,12 @@ class MnemonicValidationTests(unittest.TestCase):
         self.assertFalse(unknown.valid)
         self.assertTrue(any(issue.startswith("unknown words:") for issue in unknown.issues))
 
+
+class BackupScanTests(unittest.TestCase):
+    def test_scan_backups_counts_valid_and_invalid(self):
+        with tempfile.TemporaryDirectory() as base:
+            good_path = os.path.join(base, "good.txt")
+            bad_path = os.path.join(base, "bad.bak")
+            ignored_path = os.path.join(base, "notes.md")
+            with open(good_path, "w", encoding="utf-8") as handle:
+                handle.write(SAMPLE_PHRASE + "\n")
