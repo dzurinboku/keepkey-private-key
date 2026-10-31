@@ -94,3 +94,11 @@ def check_mnemonic(
 
     fingerprint = derive_fingerprint(text) if words else ""
     return MnemonicCheck(
+        word_count=len(words),
+        expected_lengths=lengths,
+        fingerprint=fingerprint,
+        issues=tuple(issues),
+    )
+
+
+@dataclass(frozen=True)
