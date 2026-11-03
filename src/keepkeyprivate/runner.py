@@ -77,3 +77,11 @@ def format_text_report(report) -> str:
     lines = [
         "scanned: %d" % report.scanned,
         "valid: %d" % report.valid,
+        "invalid: %d" % report.invalid,
+    ]
+    for path, check in report.entries:
+        status = "ok" if check.valid else "fail"
+        detail = "; ".join(check.issues) if check.issues else "shape accepted"
+        lines.append("%s  %s  words=%d  %s" % (status, path, check.word_count, detail))
+    return "\n".join(lines)
+
