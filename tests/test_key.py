@@ -65,3 +65,11 @@ class BackupScanTests(unittest.TestCase):
             report = scan_backups(base, wordlist=SAMPLE_WORDS)
             self.assertEqual(report.scanned, 2)
             self.assertEqual(report.valid, 1)
+            self.assertEqual(report.invalid, 1)
+            self.assertFalse(report.all_valid)
+            names = sorted(path for path, _ in report.entries)
+            self.assertEqual(names, ["bad.bak", "good.txt"])
+
+    def test_cli_json_output_for_single_phrase(self):
+        with tempfile.TemporaryDirectory() as base:
+            wordlist_path = os.path.join(base, "words.txt")
