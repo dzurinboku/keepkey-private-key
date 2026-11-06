@@ -57,3 +57,11 @@ class BackupScanTests(unittest.TestCase):
             ignored_path = os.path.join(base, "notes.md")
             with open(good_path, "w", encoding="utf-8") as handle:
                 handle.write(SAMPLE_PHRASE + "\n")
+            with open(bad_path, "w", encoding="utf-8") as handle:
+                handle.write("abandon ability able\n")
+            with open(ignored_path, "w", encoding="utf-8") as handle:
+                handle.write("not a backup\n")
+
+            report = scan_backups(base, wordlist=SAMPLE_WORDS)
+            self.assertEqual(report.scanned, 2)
+            self.assertEqual(report.valid, 1)
