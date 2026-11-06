@@ -73,3 +73,12 @@ class BackupScanTests(unittest.TestCase):
     def test_cli_json_output_for_single_phrase(self):
         with tempfile.TemporaryDirectory() as base:
             wordlist_path = os.path.join(base, "words.txt")
+            with open(wordlist_path, "w", encoding="utf-8") as handle:
+                handle.write("\n".join(SAMPLE_WORDS) + "\n")
+            code = run(
+                [
+                    "--phrase", SAMPLE_PHRASE,
+                    "--wordlist", wordlist_path,
+                    "--json",
+                ]
+            )
