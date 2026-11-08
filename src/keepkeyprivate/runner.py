@@ -85,3 +85,11 @@ def format_text_report(report) -> str:
         lines.append("%s  %s  words=%d  %s" % (status, path, check.word_count, detail))
     return "\n".join(lines)
 
+
+def run(argv: Optional[Sequence[str]] = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+
+    if args.phrase is None and args.scan is None:
+        parser.print_usage(sys.stderr)
+        sys.stderr.write("error: provide --phrase or --scan\n")
