@@ -82,3 +82,11 @@ class BackupScanTests(unittest.TestCase):
                     "--json",
                 ]
             )
+            self.assertEqual(code, 0)
+
+        payload = check_mnemonic(SAMPLE_PHRASE, wordlist=SAMPLE_WORDS).as_dict()
+        self.assertEqual(json.loads(json.dumps(payload))["valid"], True)
+
+
+if __name__ == "__main__":
+    unittest.main()
