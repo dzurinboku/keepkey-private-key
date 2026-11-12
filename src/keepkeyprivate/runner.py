@@ -93,3 +93,11 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
     if args.phrase is None and args.scan is None:
         parser.print_usage(sys.stderr)
         sys.stderr.write("error: provide --phrase or --scan\n")
+        return 2
+
+    try:
+        lengths = parse_lengths(args.lengths)
+        wordlist = load_wordlist(args.wordlist)
+    except (ValueError, OSError) as exc:
+        sys.stderr.write("error: %s\n" % exc)
+        return 2
