@@ -102,3 +102,11 @@ def check_mnemonic(
 
 
 @dataclass(frozen=True)
+class BackupReport:
+    """Aggregate outcome of scanning a directory of wallet backups."""
+
+    scanned: int
+    valid: int
+    invalid: int
+    entries: Tuple[Tuple[str, MnemonicCheck], ...] = field(default_factory=tuple)
+
