@@ -110,3 +110,11 @@ class BackupReport:
     invalid: int
     entries: Tuple[Tuple[str, MnemonicCheck], ...] = field(default_factory=tuple)
 
+    @property
+    def all_valid(self) -> bool:
+        return self.scanned > 0 and self.invalid == 0
+
+    def as_dict(self) -> Dict[str, object]:
+        return {
+            "scanned": self.scanned,
+            "valid": self.valid,
