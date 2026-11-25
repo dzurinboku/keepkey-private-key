@@ -118,3 +118,11 @@ class BackupReport:
         return {
             "scanned": self.scanned,
             "valid": self.valid,
+            "invalid": self.invalid,
+            "all_valid": self.all_valid,
+            "entries": [
+                {"path": path, "check": check.as_dict()} for path, check in self.entries
+            ],
+        }
+
+
