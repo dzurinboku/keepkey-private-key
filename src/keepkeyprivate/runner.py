@@ -101,3 +101,11 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
     except (ValueError, OSError) as exc:
         sys.stderr.write("error: %s\n" % exc)
         return 2
+
+    if args.phrase is not None:
+        check = check_mnemonic(args.phrase, wordlist=wordlist, expected_lengths=lengths)
+        if args.as_json:
+            print(json.dumps(check.as_dict(), indent=2, sort_keys=True))
+        else:
+            status = "ok" if check.valid else "fail"
+            detail = "; ".join(check.issues) if check.issues else "shape accepted"
