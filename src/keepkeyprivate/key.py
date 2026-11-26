@@ -126,3 +126,11 @@ class BackupReport:
         }
 
 
+def iter_backup_files(base_dir: str) -> List[str]:
+    """List candidate backup files below ``base_dir`` in sorted order."""
+    if not os.path.isdir(base_dir):
+        raise NotADirectoryError(base_dir)
+    found: List[str] = []
+    for root, dirs, files in os.walk(base_dir):
+        dirs.sort()
+        for name in sorted(files):
