@@ -134,3 +134,11 @@ def iter_backup_files(base_dir: str) -> List[str]:
     for root, dirs, files in os.walk(base_dir):
         dirs.sort()
         for name in sorted(files):
+            if os.path.splitext(name)[1].lower() in BACKUP_SUFFIXES:
+                found.append(os.path.join(root, name))
+    return found
+
+
+def scan_backups(
+    base_dir: str,
+    wordlist: Optional[Iterable[str]] = None,
