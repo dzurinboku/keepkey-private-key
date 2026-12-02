@@ -142,3 +142,11 @@ def iter_backup_files(base_dir: str) -> List[str]:
 def scan_backups(
     base_dir: str,
     wordlist: Optional[Iterable[str]] = None,
+    expected_lengths: Sequence[int] = DEFAULT_MNEMONIC_LENGTHS,
+) -> BackupReport:
+    """Scan every backup file under ``base_dir`` and validate its phrase."""
+    allowed = list(wordlist) if wordlist is not None else None
+    entries: List[Tuple[str, MnemonicCheck]] = []
+    valid = 0
+    invalid = 0
+
