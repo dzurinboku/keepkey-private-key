@@ -109,3 +109,11 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
         else:
             status = "ok" if check.valid else "fail"
             detail = "; ".join(check.issues) if check.issues else "shape accepted"
+            print("%s  words=%d  fingerprint=%s  %s" % (
+                status, check.word_count, check.fingerprint, detail
+            ))
+        return 0 if check.valid else 1
+
+    try:
+        report = scan_backups(args.scan, wordlist=wordlist, expected_lengths=lengths)
+    except OSError as exc:
