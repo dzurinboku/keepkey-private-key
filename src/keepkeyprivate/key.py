@@ -150,3 +150,11 @@ def scan_backups(
     valid = 0
     invalid = 0
 
+    for path in iter_backup_files(base_dir):
+        with open(path, "r", encoding="utf-8") as handle:
+            content = handle.read()
+        check = check_mnemonic(content, wordlist=allowed, expected_lengths=expected_lengths)
+        entries.append((os.path.relpath(path, base_dir), check))
+        if check.valid:
+            valid += 1
+        else:
