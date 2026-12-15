@@ -158,3 +158,11 @@ def scan_backups(
         if check.valid:
             valid += 1
         else:
+            invalid += 1
+
+    return BackupReport(
+        scanned=len(entries),
+        valid=valid,
+        invalid=invalid,
+        entries=tuple(entries),
+    )
