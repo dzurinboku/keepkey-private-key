@@ -125,3 +125,11 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
     else:
         print(format_text_report(report))
     return 0 if report.all_valid else 1
+
+
+def main() -> None:
+    raise SystemExit(run())
+
+
+if __name__ == "__main__":
+    main()
