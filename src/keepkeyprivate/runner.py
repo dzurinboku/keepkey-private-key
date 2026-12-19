@@ -117,3 +117,11 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
     try:
         report = scan_backups(args.scan, wordlist=wordlist, expected_lengths=lengths)
     except OSError as exc:
+        sys.stderr.write("error: %s\n" % exc)
+        return 2
+
+    if args.as_json:
+        print(json.dumps(report.as_dict(), indent=2, sort_keys=True))
+    else:
+        print(format_text_report(report))
+    return 0 if report.all_valid else 1
